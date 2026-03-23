@@ -16,11 +16,22 @@
     $date = date("l");
     // N to get the current day (1=Monday, 7=Sunday)//
     $today = date("N");
+
+
+
     // time for greeting//
     $time = date("G");
+    $greeting = "";
+    if ($time <= 12) {
+        $greeting = " Its good morning ";
+    } elseif ($time <= 18) {
+        $greeting = "Its good afternoon";
+    } else
+        $greeting = "Its good evening";
+
 
     if ($today == 1) {
-        echo "$date: Start of the work week! Let's make it great!";
+        echo "$greeting. $date: Start of the work week! Let's make it great!";
     } elseif ($today == "Tuesday || wednesday") {
         echo "Keep going! You're doing great!";
     } elseif ($today == "Thursday || Friday") {
@@ -30,7 +41,6 @@
     } else {
         echo "Today is Saturday-Sunday, Enjoy your weekend!";
     }
-
 
     ?>
 </body>
